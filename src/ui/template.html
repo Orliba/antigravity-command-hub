@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>快捷指令台</title>
+    <style>/*__INLINE_CSS__*/</style>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+          </svg>
+          <span>快捷指令台</span>
+        </div>
+        <div class="tabs" role="tablist">
+          <button id="tab-commands" class="tab-btn active" role="tab" aria-selected="true">快捷指令</button>
+          <button id="tab-conversations" class="tab-btn" role="tab" aria-selected="false">会话管理</button>
+        </div>
+      </header>
+
+      <div id="global-hint" class="banner hidden">
+        <span>当前为全局视图：请在对话右侧「+」面板打开以一键发指令到当前对话；此视图仍可管理自定义指令与会话列表。</span>
+      </div>
+
+      <main id="view-commands">
+        <div class="toolbar">
+          <div class="search-wrap">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input id="cmd-search" class="input" type="search" placeholder="搜索指令名称、说明或提示词..." />
+          </div>
+          <button id="btn-add-cmd" class="btn btn-primary">+ 新增</button>
+          <button id="btn-manage-builtins" class="btn">管理内置</button>
+        </div>
+
+        <section id="custom-editor" class="panel-card hidden" aria-label="自定义指令编辑器">
+          <div class="panel-card-header">
+            <span id="editor-heading">新增自定义指令</span>
+            <button id="btn-close-editor" class="btn btn-ghost btn-xs">关闭</button>
+          </div>
+          <form id="custom-form" class="form-grid">
+            <input type="hidden" id="edit-id" />
+            <div class="form-field">
+              <label class="field-label" for="edit-title">按钮名称 *</label>
+              <input id="edit-title" class="input" required maxlength="40" placeholder="例如：生成周报" />
+            </div>
+            <div class="form-field">
+              <label class="field-label" for="edit-group">所属分组</label>
+              <select id="edit-group" class="select"></select>
+            </div>
+            <div class="form-field">
+              <label class="field-label" for="edit-action">执行方式</label>
+              <select id="edit-action" class="select">
+                <option value="send_current">发送到当前对话</option>
+                <option value="send_new">新开并行会话并发送</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label class="field-label" for="edit-desc">简短说明（可选）</label>
+              <input id="edit-desc" class="input" maxlength="80" placeholder="卡片副标题" />
+            </div>
+            <div class="form-field full">
+              <label class="field-label" for="edit-prompt">点击后发送的指令内容 *</label>
+              <textarea id="edit-prompt" class="textarea" rows="3" required placeholder="输入点击按钮后立即发给 Agent 的提示词..."></textarea>
+            </div>
+            <div class="form-field full" style="flex-direction: row; justify-content: flex-end; gap: 6px;">
+              <button type="button" id="btn-cancel-editor" class="btn">取消</button>
+              <button type="submit" class="btn btn-primary">保存指令</button>
+            </div>
+          </form>
+        </section>
+
+        <section id="builtin-manager" class="panel-card hidden" aria-label="管理内置指令">
+          <div class="panel-card-header">
+            <span>显示 / 隐藏内置指令</span>
+            <div style="display: flex; gap: 6px;">
+              <button id="btn-reset-builtins" class="btn btn-xs">恢复全部默认</button>
+              <button id="btn-close-builtins" class="btn btn-ghost btn-xs">完成</button>
+            </div>
+          </div>
+          <div id="builtin-list" class="builtin-list"></div>
+        </section>
+
+        <div id="commands-container" class="group-section"></div>
+      </main>
+
+      <main id="view-conversations" class="hidden">
+        <div class="toolbar">
+          <div class="search-wrap">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input id="conv-search" class="input" type="search" placeholder="筛选会话标题或摘要..." />
+          </div>
+          <label class="checkbox-label">
+            <input id="conv-archived" type="checkbox" />
+            <span>含已归档</span>
+          </label>
+          <button id="btn-conv-refresh" class="btn">刷新</button>
+          <button id="btn-conv-new" class="btn btn-primary">+ 新建会话</button>
+        </div>
+
+        <div id="conv-fallback" class="banner warn hidden"></div>
+        <div id="conv-list" class="conv-list"></div>
+      </main>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script>/*__INLINE_JS__*/</script>
+  </body>
+</html>

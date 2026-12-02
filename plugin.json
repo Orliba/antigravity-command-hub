@@ -1,0 +1,21 @@
+{
+  "name": "command-hub",
+  "displayName": "Command Hub · 快捷指令台",
+  "version": "1.0.0",
+  "description": "Interactive command palette & anti-amnesia clean-dialogue handoff MCP App for Google Antigravity.",
+  "author": {
+    "name": "Orliba",
+    "url": "https://github.com/Orliba"
+  },
+  "homepage": "https://github.com/Orliba/antigravity-command-hub#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Orliba/antigravity-command-hub.git"
+  },
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "/hub",
+    "Open Command Hub and start a clean-dialogue handoff",
+    "Manage my recent conversations (pin, star, archive, rename)"
+  ]
+}
